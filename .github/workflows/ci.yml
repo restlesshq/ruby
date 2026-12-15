@@ -42,9 +42,6 @@ jobs:
       # Includes test/test_vectors.rb, which replays the vendored conformance
       # vectors in-process. A Ruby developer gets a contract failure without
       # needing Node installed. No bundler: the SDK has no dependencies.
-      #
-      # Capped so a hung test fails the job instead of burning Actions
-      # minutes until GitHub's 6-hour default kills it.
       - run: ruby -Ilib -Itest test/all.rb
         timeout-minutes: 10
 
