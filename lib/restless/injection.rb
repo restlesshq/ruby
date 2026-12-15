@@ -39,8 +39,8 @@ module Restless
     def headers(request_id:, prefix: nil, portal_url: nil)
       display = RequestId.format_request_id(request_id, prefix)
       out = {
-        "x-debug" => "npx api debug #{display}",
-        "x-api-feedback" => "npx api feedback #{display}"
+        "x-debug" => "npx restless debug #{display}",
+        "x-api-feedback" => "npx restless feedback #{display}"
       }
       out["x-log-url"] = "#{portal_url}/logs/#{request_id}" unless portal_url.nil? || portal_url.empty?
       out
