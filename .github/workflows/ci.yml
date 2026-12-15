@@ -43,6 +43,7 @@ jobs:
       # vectors in-process. A Ruby developer gets a contract failure without
       # needing Node installed. No bundler: the SDK has no dependencies.
       - run: ruby -Ilib -Itest test/all.rb
+        timeout-minutes: 10
 
   conformance:
     name: conformance harness
