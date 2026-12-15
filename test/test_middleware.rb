@@ -121,9 +121,9 @@ class TestMiddleware < Minitest::Test
   # INJECT-002. `x-api-feedback` names the same display id as `x-debug`,
   # which is the id the caller already sees in the id header.
   def assert_feedback_matches_debug(headers)
-    debug_id = headers["x-debug"].sub("npx api debug ", "")
+    debug_id = headers["x-debug"].sub("npx restless debug ", "")
     refute_empty debug_id
-    assert_equal "npx api feedback #{debug_id}", headers["x-api-feedback"]
+    assert_equal "npx restless feedback #{debug_id}", headers["x-api-feedback"]
     assert_equal debug_id, headers["x-restless-id"] || headers["x-request-id"]
   end
 
@@ -317,7 +317,7 @@ class TestMiddleware < Minitest::Test
     # nothing has one yet, and the ingest base URL is never a substitute: it
     # serves /v1/* and would 404.
     assert_nil headers["x-log-url"]
-    assert headers["x-debug"].start_with?("npx api debug ")
+    assert headers["x-debug"].start_with?("npx restless debug ")
     # Neither CLI header carries a URL, so both survive.
     assert_feedback_matches_debug headers
     # No portal origin means no debug object either, so the body is untouched.
@@ -340,7 +340,7 @@ class TestMiddleware < Minitest::Test
     # WIRE-023: trailing slash stripped, so we never build a `//logs/<id>`.
     assert headers["x-log-url"].start_with?("http://docs.test/logs/")
     refute_includes headers["x-log-url"], "localhost:9999"
-    assert headers["x-debug"].start_with?("npx api debug ")
+    assert headers["x-debug"].start_with?("npx restless debug ")
     assert_feedback_matches_debug headers
 
     parsed = JSON.parse(body.join)
@@ -367,7 +367,7 @@ class TestMiddleware < Minitest::Test
     c.flush
 
     assert headers["x-log-url"].start_with?("http://docs.test/logs/")
-    assert headers["x-debug"].start_with?("npx api debug ")
+    assert headers["x-debug"].start_with?("npx restless debug ")
     assert_feedback_matches_debug headers
     # A successful body is the caller's data. Untouched.
     assert_equal({ "ok" => true }, JSON.parse(body.join))
